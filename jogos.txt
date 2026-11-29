@@ -1,0 +1,5 @@
+# Um jogo por linha. Pode ser:
+#   - o NOME do jogo (o script acha sozinho)  -> God of War Ragnarok
+#   - URL da PS Store, concept/NUMERO ou product/ID (mais seguro)
+# Depois de "|" voce pode por um nome de exibicao (opcional). "#" = comentario.
+# Dica: no app, Sua conta > Precos > "Copiar lista de jogos" cola tudo aqui.
