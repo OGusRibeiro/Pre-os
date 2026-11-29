@@ -1,24 +1,19 @@
-name: Atualizar precos
+name: Teste PS Store
 on:
-  schedule:
-    - cron: "17 */6 * * *"
   workflow_dispatch:
-permissions:
-  contents: write
-concurrency:
-  group: precos
-  cancel-in-progress: false
+    inputs:
+      url:
+        description: "Nome ou URL de um jogo (vazio = 1º de jogos.txt)"
+        required: false
+        default: ""
 jobs:
-  atualizar:
+  teste:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python scraper.py
-      - name: Commit do precos.json
-        run: |
-          git config user.name "precos-bot"
-          git config user.email "precos-bot@users.noreply.github.com"
-          git add precos.json
-          git diff --cached --quiet || (git commit -m "precos: atualizacao automatica" && git push)
+      - name: Testar acesso e preco
+        env:
+          TEST_URL: ${{ inputs.url }}
+        run: python scraper.py --test "$TEST_URL"
