@@ -1,9 +1,0 @@
-# Um jogo por linha. Aceita:
-#   - URL completa da PS Store
-#   - concept/NUMERO  ou  product/ID
-#   - so o NUMERO do concept
-# Depois de "|" voce pode por um nome (opcional). "#" comeca comentario.
-# Como achar: abra o jogo em store.playstation.com e copie o endereco.
-#
-# Exemplo (troque por um jogo real):
-# https://store.playstation.com/pt-br/concept/10000000 | Nome do jogo
