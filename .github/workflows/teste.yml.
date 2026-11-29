@@ -1,0 +1,19 @@
+name: Teste PS Store
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Nome ou URL de um jogo (vazio = 1º de jogos.txt)"
+        required: false
+        default: ""
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Testar acesso e preco
+        env:
+          TEST_URL: ${{ inputs.url }}
+        run: python scraper.py --test "$TEST_URL"
